@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<!-- VendorHub - Wedding Vendor Marketplace (No Database) -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VendorHub - Wedding Vendor Marketplace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="container bar">
+    <a class="logo" href="#home"><i class="fa-solid fa-ring"></i> VendorHub</a>
+    <button class="burger" id="burger" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+    <ul class="nav-links" id="links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#vendors">Vendors</a></li>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#dashboard">Dashboard</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-r">
+      <button id="theme" class="icon-btn" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+      <a id="auth" class="btn" href="#login">Login</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section id="home">
+    <div class="hero">
+      <div class="container">
+        <h1>Every vendor your wedding needs, in one place.</h1>
+        <p class="lead">Compare venues, photographers, caterers, florists and more. Book the ones you love.</p>
+        <div class="search" id="heroSearch">
+          <input id="hq" placeholder="Search vendors, services or styles" aria-label="Search">
+          <select id="hcat" aria-label="Category"><option value="">All categories</option></select>
+          <select id="hloc" aria-label="City"><option value="">Any city</option></select>
+          <button class="btn" id="hgo">Search vendors</button>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <h2 class="h">Browse by category</h2>
+      <div class="catrow" id="homeCats"></div>
+      <h2 class="h">Featured vendors</h2>
+      <div class="list grid" id="featured"></div>
+      <h2 class="h">Trending this season</h2>
+      <div class="list grid" id="trending"></div>
+    </div>
+  </section>
+
+  <section id="categories" hidden>
+    <div class="container"><h2 class="h">Vendor categories</h2><div class="catgrid" id="catGrid"></div></div>
+  </section>
+
+  <section id="vendors" hidden>
+    <div class="container">
+      <h2 class="h">Find vendors</h2>
+      <div class="filters" id="filters">
+        <input id="fq" placeholder="Search by name, service or city" aria-label="Search">
+        <select id="fcat" aria-label="Category"><option value="">All categories</option></select>
+        <select id="floc" aria-label="City"><option value="">Any city</option></select>
+        <label>Budget up to <b id="fbudv"></b><input type="range" id="fbud" min="10000" max="600000" step="10000" value="600000"></label>
+        <select id="frate" aria-label="Minimum rating"><option value="0">Any rating</option><option value="4">4.0+</option><option value="4.5">4.5+</option><option value="4.8">4.8+</option></select>
+        <label>Free on <input type="date" id="fdate"></label>
+        <select id="fsort" aria-label="Sort"><option value="rating">Top rated</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+        <div class="toggle"><button id="vgrid" class="icon-btn on" aria-label="Grid view"><i class="fa-solid fa-table-cells"></i></button><button id="vlistb" class="icon-btn" aria-label="List view"><i class="fa-solid fa-list"></i></button></div>
+        <button class="btn ghost" id="fclear">Clear filters</button>
+      </div>
+      <p class="muted" id="vcount"></p>
+      <div class="list grid" id="vlist"></div>
+    </div>
+  </section>
+
+  <section id="vendor" hidden><div class="container" id="vendorOut"></div></section>
+
+  <section id="dashboard" hidden><div class="container" id="dashOut"></div></section>
+
+  <section id="login" hidden>
+    <div class="container narrow">
+      <div class="panel">
+        <div class="tabs"><button class="on" data-auth="in">Login</button><button data-auth="up">Register</button></div>
+        <form id="loginForm">
+          <label>Email<input type="email" name="email" required></label>
+          <label>Password<input type="password" name="password" required></label>
+          <p class="err" id="loginErr"></p>
+          <button class="btn wide">Login</button>
+          <p class="muted small">Demo: user@demo.com or vendor@demo.com, password 1234</p>
+        </form>
+        <form id="regForm" hidden>
+          <label>Full name<input name="name" required></label>
+          <label>Email<input type="email" name="email" required></label>
+          <label>Password (4+ characters)<input type="password" name="password" minlength="4" required></label>
+          <label>I am a<select name="role" id="regRole"><option value="user">Couple planning a wedding</option><option value="vendor">Wedding vendor</option></select></label>
+          <div id="vFields" hidden>
+            <label>Business name<input name="biz"></label>
+            <label>Category<select name="cat" id="regCat"></select></label>
+            <label>City<input name="city"></label>
+          </div>
+          <p class="err" id="regErr"></p>
+          <button class="btn wide">Create account</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" hidden>
+    <div class="container narrow"><h2 class="h">About VendorHub</h2>
+      <p>VendorHub connects couples with trusted wedding service providers. Discover, compare and book venues, photographers, caterers, florists, makeup artists, DJs and planners without leaving the page.</p>
+      <p>Vendors manage listings, bookings and reviews from their own dashboard.</p></div>
+  </section>
+
+  <section id="contact" hidden>
+    <div class="container narrow"><h2 class="h">Contact us</h2>
+      <form class="panel" id="contactForm">
+        <label>Name<input required></label><label>Email<input type="email" required></label>
+        <label>Message<textarea rows="4" required></textarea></label>
+        <button class="btn">Send message</button>
+      </form></div>
+  </section>
+</main>
+
+<footer class="footer"><div class="container">© 2026 VendorHub. A frontend internship project.</div></footer>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
